@@ -1,0 +1,274 @@
+/* Quote Keeper: commonplace notebook look. Keep every existing id. */
+
+:root {
+  --paper: #F1E9D8;
+  --ink: #23201A;
+  --faded: #6E675B;
+  --rule: #D8CDB6;
+  --oxblood: #7B2D26;
+  --card: #F7F1E4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  background-image:
+    linear-gradient(to bottom, transparent 27px, var(--rule) 28px);
+  background-size: 100% 28px;
+  background-attachment: local;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 22px 72px;
+  background: color-mix(in srgb, var(--paper) 92%, white);
+  min-height: 100vh;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent);
+}
+
+.top { margin-bottom: 28px; }
+.top h1 {
+  margin: 0;
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 4vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.muted {
+  color: var(--faded);
+  margin: 8px 0 0;
+  font-size: 1rem;
+  max-width: 42ch;
+}
+
+.stage {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 8px 0 18px;
+  box-shadow: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.label {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--faded);
+}
+
+.quote { margin: 0; }
+.quote blockquote {
+  margin: 0;
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      color-mix(in srgb, var(--rule) 55%, transparent) 31px,
+      color-mix(in srgb, var(--rule) 55%, transparent) 32px
+    );
+  background-size: 100% 32px;
+  padding-bottom: 4px;
+}
+.quote figcaption {
+  margin-top: 18px;
+  color: var(--faded);
+  font-size: 1rem;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+.quote figcaption:not(:empty)::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 2px;
+  background: var(--oxblood);
+  margin-bottom: 10px;
+}
+
+.stage-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.source { margin: 0; color: var(--faded); font-size: 0.85rem; }
+
+button {
+  font: inherit;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 9px 16px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+}
+button:active:not(:disabled) { background: var(--rule); }
+button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--oxblood) 45%, transparent);
+  outline-offset: 2px;
+}
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary {
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+  color: #F7F1E4;
+}
+button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--oxblood) 88%, black);
+  border-color: color-mix(in srgb, var(--oxblood) 88%, black);
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  color: var(--oxblood);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.saved { margin-top: 36px; }
+.saved-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.saved-head h2 {
+  margin: 0;
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.count { color: var(--faded); font-weight: 500; font-family: "DM Sans", system-ui, sans-serif; }
+
+.search input {
+  font: inherit;
+  font-family: "DM Sans", system-ui, sans-serif;
+  width: min(280px, 100%);
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+}
+.search input:focus {
+  outline: 3px solid color-mix(in srgb, var(--oxblood) 35%, transparent);
+  border-color: var(--oxblood);
+}
+
+.saved-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.saved-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 16px 2px;
+}
+.saved-text {
+  grid-column: 1;
+  margin: 0;
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.saved-meta {
+  grid-column: 1;
+  margin: 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--faded);
+  font-size: 0.85rem;
+}
+.saved-author { font-weight: 600; color: var(--ink); }
+.saved-tools {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+button.link {
+  border: 0;
+  background: transparent;
+  padding: 6px 10px;
+  color: var(--oxblood);
+  font-size: 0.88rem;
+  border-radius: 4px;
+}
+button.link:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--oxblood) 10%, transparent);
+}
+button.link.remove { color: var(--oxblood); }
+button.link.remove:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--oxblood) 12%, transparent);
+}
+
+.empty {
+  margin: 0;
+  padding: 28px 8px;
+  text-align: left;
+  color: var(--faded);
+  border: none;
+  border-bottom: 1px dashed var(--rule);
+  border-radius: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .wrap { padding: 28px 16px 56px; }
+  .saved-item { grid-template-columns: 1fr; }
+  .saved-tools { grid-column: 1; grid-row: auto; margin-left: -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
