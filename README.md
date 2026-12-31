@@ -1,44 +1,49 @@
-# Quote Keeper
+# Aura Loom Fashion · Festive Collection
 
-A quote of the day and new quotes from an outside API, with a built-in list when the service is down, and a searchable list of saved quotes you can copy.
+Promotional landing page workspace for **Aura Loom Fashion**, an online ethnic wear retailer based in Jaipur. This repository holds the festive campaign frontend so the marketing and engineering teams can collaborate with Git and pull requests.
 
-**Live app:** PASTE YOUR RENDER LINK HERE
+## Project setup
 
-**Built for:** Workora Full Stack Development, Task 4 (Quote Generator with History)
+### Requirements
 
-![Screenshot of the app](screenshot.png)
+- A modern browser (Chrome, Firefox, Edge, or Safari)
+- Optional: [Git](https://git-scm.com/) for version control
+- Optional: a simple static server if you prefer `http://` over opening the file directly
 
-## What it does
+### Files (root level)
 
-- A quote of the day that stays the same until midnight, India time
-- New quotes from DummyJSON, with a built-in list when the service is slow or down
-- Save quotes with no repeats, then search and remove them
-- Copy any quote to the clipboard
+| File | Purpose |
+|---|---|
+| `index.html` | Landing page markup for the festive collection |
+| `style.css` | Responsive layout and visual styles |
+| `script.js` | Light interaction (smooth section navigation) |
+| `README.md` | Project setup and collaboration notes |
 
-## Start it on your computer
+### Run locally
 
-1. Install Node.js 22 or newer.
-2. In this folder, run `npm install`.
-3. Run `npm run dev` and open http://localhost:3000.
-4. To clear the saved quotes, stop the server and run `npm run reset`.
+Open `index.html` in your browser, or from this folder:
 
-## API
+```bash
+npx serve .
+```
 
-| Method | Address | What it does |
-|---|---|---|
-| GET | /api/quotes/random | A new quote: `{ text, author, source }` |
-| GET | /api/quotes/today | The quote of the day, the same until midnight in India |
-| GET | /api/favorites?q= | Saved quotes, newest first. `q` searches them |
-| POST | /api/favorites | Saves `{ text, author }`. Answers 201, 400, or 409 if already saved |
-| DELETE | /api/favorites/:id | Removes a saved quote. Answers 204, or 404 |
+Then visit the URL shown in the terminal (usually `http://localhost:3000`).
 
-Every error comes back as JSON: `{ "error": "what went wrong" }`.
+### Git workflow
 
-## How I checked it
+```bash
+git status
+git add index.html style.css script.js README.md
+git commit -m "Initial commit: Aura Loom Fashion festive campaign workspace"
+```
 
-- `npm run check` runs check-api.mjs against the running server (add a URL to test the live app).
-- I also clicked New quote, Save, Copy and Remove in the browser, reloaded to confirm the quote of the day stays put, and started the server with `QUOTES_API_URL=http://localhost:9` so the built-in fallback still works when the quote service is unreachable.
+Create a feature branch for new work, open a pull request, and merge into `main` after review.
 
-## What this project taught me
+## Sprint goal
 
-I learned how a Node server sits between the page and an outside API: it sets a time limit, checks the answer, and falls back to a built-in list so the page always gets a quote. The hardest part was keeping the quote of the day stable when the service fails, by caching with India's date and `builtInQuote(date)`. Next I would put the saved quotes in a real database so they survive free-host restarts, then deploy the app on Render.
+Establish the repository workflow and build a responsive landing page for the client's new festive collection.
+
+## Learn more
+
+- [Pro Git book](https://git-scm.com/book/en/v2)
+- [GitHub Docs: Get started](https://docs.github.com/en/get-started)
